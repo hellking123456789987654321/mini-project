@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlashForge - A modern, beautiful flash card generator to supercharge your learning. Create, organize, and study flash cards with ease.">
+    <title>FlashForge — Flash Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="4" width="20" height="26" rx="3" fill="url(#g1)" opacity="0.5"/>
+                    <rect x="6" y="2" width="20" height="26" rx="3" fill="url(#g1)" opacity="0.75"/>
+                    <rect x="10" y="0" width="20" height="26" rx="3" fill="url(#g1)"/>
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#a78bfa"/>
+                            <stop offset="1" stop-color="#6d28d9"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">FlashForge</span>
+            </div>
+            <nav class="header-nav">
+                <button class="nav-btn active" data-view="decks" id="nav-decks">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    My Decks
+                </button>
+                <button class="nav-btn" data-view="study" id="nav-study">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Study Mode
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main">
+
+        <!-- ==================== DECKS VIEW ==================== -->
+        <section id="decks-view" class="view active-view">
+            <!-- Create Deck / Card Form -->
+            <div class="creator-panel glass-panel" id="creator-panel">
+                <h2 class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Create Flash Card
+                </h2>
+
+                <div class="form-group">
+                    <label for="deck-select">Deck</label>
+                    <div class="select-row">
+                        <select id="deck-select">
+                            <option value="">— Select a deck —</option>
+                        </select>
+                        <button class="btn btn-sm btn-ghost" id="new-deck-btn" title="New Deck">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- New Deck Inline Input (hidden by default) -->
+                <div class="form-group hidden" id="new-deck-group">
+                    <label for="new-deck-input">New Deck Name</label>
+                    <div class="select-row">
+                        <input type="text" id="new-deck-input" placeholder="e.g. Biology Chapter 5" maxlength="60">
+                        <button class="btn btn-sm btn-primary" id="save-deck-btn">Add</button>
+                        <button class="btn btn-sm btn-ghost" id="cancel-deck-btn">✕</button>
+                    </div>
+                </div>
+
+                <div class="card-inputs">
+                    <div class="form-group">
+                        <label for="card-front">Front (Question / Term)</label>
+                        <textarea id="card-front" rows="3" placeholder="What is photosynthesis?" maxlength="500"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-back">Back (Answer / Definition)</label>
+                        <textarea id="card-back" rows="3" placeholder="The process by which green plants use sunlight to synthesize food from CO₂ and water." maxlength="1000"></textarea>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="add-card-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Add Card
+                </button>
+            </div>
+
+            <!-- Deck List -->
+            <div class="deck-list-panel">
+                <h2 class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    Your Decks
+                </h2>
+                <div id="deck-list" class="deck-grid">
+                    <!-- Populated by JS -->
+                </div>
+                <div id="empty-state" class="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.35">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <line x1="8" y1="10" x2="16" y2="10"/>
+                        <line x1="8" y1="14" x2="13" y2="14"/>
+                    </svg>
+                    <p>No decks yet. Create your first deck above!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STUDY VIEW ==================== -->
+        <section id="study-view" class="view">
+            <div id="study-setup" class="study-setup glass-panel">
+                <h2 class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Choose a Deck to Study
+                </h2>
+                <div id="study-deck-list" class="deck-grid">
+                    <!-- Populated by JS -->
+                </div>
+                <div id="study-empty" class="empty-state">
+                    <p>No decks available. Go to "My Decks" to create some cards first.</p>
+                </div>
+            </div>
+
+            <div id="study-session" class="study-session hidden">
+                <div class="study-header">
+                    <button class="btn btn-ghost" id="exit-study-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        Back
+                    </button>
+                    <div class="study-progress">
+                        <span id="study-counter">1 / 10</span>
+                        <div class="progress-bar"><div class="progress-fill" id="study-progress-fill"></div></div>
+                    </div>
+                    <button class="btn btn-ghost" id="shuffle-btn" title="Shuffle cards">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    </button>
+                </div>
+
+                <!-- Flashcard -->
+                <div class="flashcard-container" id="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <span class="face-label">QUESTION</span>
+                            <p id="fc-front-text"></p>
+                            <span class="flip-hint">Click to flip</span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <span class="face-label">ANSWER</span>
+                            <p id="fc-back-text"></p>
+                            <span class="flip-hint">Click to flip</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="study-controls">
+                    <button class="btn btn-control" id="prev-card-btn" title="Previous">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="confidence-btns">
+                        <button class="btn btn-conf btn-conf-hard" id="mark-hard" title="Hard">😓 Hard</button>
+                        <button class="btn btn-conf btn-conf-ok" id="mark-ok" title="Okay">🤔 Okay</button>
+                        <button class="btn btn-conf btn-conf-easy" id="mark-easy" title="Easy">🎯 Easy</button>
+                    </div>
+                    <button class="btn btn-control" id="next-card-btn" title="Next">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Study Complete -->
+            <div id="study-complete" class="study-complete glass-panel hidden">
+                <div class="complete-icon">🎉</div>
+                <h2>Session Complete!</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-total">0</span>
+                        <span class="stat-label">Cards Reviewed</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-easy">0</span>
+                        <span class="stat-label">Easy</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-ok">0</span>
+                        <span class="stat-label">Okay</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-hard">0</span>
+                        <span class="stat-label">Hard</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="restart-study-btn">Study Again</button>
+                <button class="btn btn-ghost" id="back-to-decks-btn">Back to Decks</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Deck Detail Modal -->
+    <div class="modal-overlay" id="deck-modal-overlay">
+        <div class="modal glass-panel" id="deck-modal">
+            <div class="modal-header">
+                <h2 id="modal-deck-title">Deck Title</h2>
+                <button class="btn btn-ghost modal-close" id="modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body" id="modal-card-list">
+                <!-- Cards listed here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="delete-deck-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Delete Deck
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Card Modal -->
+    <div class="modal-overlay" id="edit-modal-overlay">
+        <div class="modal glass-panel" id="edit-modal">
+            <div class="modal-header">
+                <h2>Edit Card</h2>
+                <button class="btn btn-ghost modal-close" id="edit-modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-card-front">Front</label>
+                    <textarea id="edit-card-front" rows="3" maxlength="500"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-card-back">Back</label>
+                    <textarea id="edit-card-back" rows="3" maxlength="1000"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="edit-cancel-btn">Cancel</button>
+                <button class="btn btn-primary" id="edit-save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

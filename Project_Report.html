@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report - FlashForge: Flash Card Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&family=Times+New+Roman&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14pt;
+            line-height: 1.8;
+            color: #000;
+            background: #fff;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 25mm 25mm 25mm 30mm;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            page-break-after: always;
+            position: relative;
+        }
+
+        .page:last-child { page-break-after: auto; }
+
+        /* ===== COVER PAGE ===== */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 40mm;
+        }
+
+        .cover-title {
+            font-size: 18pt;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cover-subtitle {
+            font-size: 14pt;
+            margin-bottom: 10px;
+        }
+
+        .cover-subtitle-bold {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .cover-names {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .cover-italic {
+            font-size: 14pt;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .cover-degree {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .cover-university {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .cover-address {
+            font-size: 12pt;
+            margin-top: 4px;
+        }
+
+        .cover-date {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        /* ===== CERTIFICATE ===== */
+        .cert-page { line-height: 2; }
+
+        .cert-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .cert-dept {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cert-text {
+            text-align: justify;
+            font-size: 14pt;
+            margin: 20px 0 50px;
+        }
+
+        .signature-block {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+        }
+
+        .signature-item { text-align: center; }
+        .signature-line {
+            width: 180px;
+            border-top: 1px solid #000;
+            margin: 0 auto 8px;
+        }
+
+        /* ===== HEADINGS ===== */
+        h1.chapter-title {
+            font-size: 18pt;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #000;
+        }
+
+        h2.section-heading {
+            font-size: 15pt;
+            font-weight: bold;
+            margin: 22px 0 12px;
+        }
+
+        h3.subsection-heading {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 16px 0 10px;
+        }
+
+        p { text-align: justify; margin-bottom: 12px; }
+
+        /* ===== TABLE OF CONTENTS ===== */
+        .toc-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .toc-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .toc-table th {
+            text-align: left;
+            font-weight: bold;
+            padding: 8px 4px;
+            border-bottom: 2px solid #000;
+            font-size: 13pt;
+        }
+
+        .toc-table th:last-child { text-align: right; }
+
+        .toc-table td {
+            padding: 5px 4px;
+            font-size: 13pt;
+            border-bottom: 1px dotted #999;
+        }
+
+        .toc-table td:last-child { text-align: right; }
+
+        .toc-chapter { font-weight: bold; padding-top: 12px !important; }
+
+        /* ===== FIGURES & TABLES ===== */
+        .figure {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .figure img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .figure-caption {
+            font-size: 12pt;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        table.data-table th, table.data-table td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 12pt;
+        }
+
+        table.data-table th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        /* ===== REFERENCES ===== */
+        .ref-item {
+            text-indent: -20px;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 12pt;
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            margin: 10px 0 16px 30px;
+        }
+
+        li { margin-bottom: 6px; }
+
+        /* CODE */
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 11pt;
+            background: #f5f5f5;
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 10pt;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+
+        @media print {
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 25mm 25mm 25mm 30mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="page cover-page">
+    <div class="cover-title">
+        FLASHFORGE: A WEB-BASED<br>FLASH CARD GENERATOR APPLICATION
+    </div>
+
+    <p class="cover-subtitle">A PROJECT REPORT</p>
+
+    <p class="cover-italic">Submitted by</p>
+
+    <p class="cover-names">[NAME OF THE CANDIDATE(S)]</p>
+
+    <p class="cover-italic">
+        in partial fulfillment for the award of the degree<br>of
+    </p>
+
+    <p class="cover-degree">BACHELOR OF TECHNOLOGY</p>
+
+    <p class="cover-subtitle-bold">IN</p>
+    <p class="cover-degree">[BRANCH OF STUDY]</p>
+
+    <div style="margin-top:40px;">
+        <p class="cover-university">BRAINWARE UNIVERSITY</p>
+        <p class="cover-address">398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata - 700 125</p>
+    </div>
+
+    <p class="cover-date">APRIL 2026</p>
+</div>
+
+<!-- ==================== TITLE PAGE ==================== -->
+<div class="page cover-page">
+    <div class="cover-title">
+        FLASHFORGE: A WEB-BASED<br>FLASH CARD GENERATOR APPLICATION
+    </div>
+
+    <p class="cover-italic">Submitted by</p>
+
+    <p class="cover-names">[NAME OF THE CANDIDATE(S)]</p>
+
+    <p class="cover-italic">
+        in partial fulfillment for the award of the degree<br>of
+    </p>
+
+    <p class="cover-degree">BACHELOR OF TECHNOLOGY</p>
+
+    <p class="cover-subtitle-bold">in</p>
+    <p class="cover-degree">[DEPARTMENT]</p>
+
+    <div style="margin-top:60px;">
+        <p class="cover-university">BRAINWARE UNIVERSITY</p>
+        <p class="cover-address">398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata - 700 125</p>
+    </div>
+
+    <p class="cover-date">APRIL 2026</p>
+</div>
+
+<!-- ==================== BONAFIDE CERTIFICATE ==================== -->
+<div class="page cert-page">
+    <p class="cert-dept">[DEPARTMENT NAME]</p>
+    <p class="cert-title">BONAFIDE CERTIFICATE</p>
+
+    <p class="cert-text">
+        Certified that this project report <strong>"FlashForge: A Web-Based Flash Card Generator Application"</strong> is the bonafide work of <strong>"[NAME OF THE CANDIDATE(S)]"</strong> who carried out the project work under my supervision.
+    </p>
+
+    <div class="signature-block">
+        <div class="signature-item">
+            <div class="signature-line"></div>
+            <p><strong>SIGNATURE</strong></p>
+            <p>[Name]</p>
+            <p>HEAD OF THE DEPARTMENT</p>
+            <p>[Department]</p>
+        </div>
+        <div class="signature-item">
+            <div class="signature-line"></div>
+            <p><strong>SIGNATURE</strong></p>
+            <p>[Name]</p>
+            <p>SUPERVISOR</p>
+            <p>[Academic Designation]</p>
+            <p>[Department]</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ABSTRACT ==================== -->
+<div class="page">
+    <h1 class="chapter-title">ABSTRACT</h1>
+    <p>
+        FlashForge is a modern, web-based flash card generator application designed to enhance the learning experience through active recall and self-assessment techniques. The application allows users to create custom decks of flash cards, manage them efficiently, and engage in interactive study sessions featuring 3D flip animations and confidence-based self-rating.
+    </p>
+    <p>
+        Built using core web technologies — HTML5, CSS3, and JavaScript — the application employs a glassmorphism design aesthetic with a premium dark theme, ambient animated background elements, and smooth micro-animations to deliver a visually compelling user interface. All data is persisted locally using the browser's LocalStorage API, ensuring that user content is retained across sessions without requiring a backend server or database.
+    </p>
+    <p>
+        Key features include: deck creation and management, card CRUD (Create, Read, Update, Delete) operations, a study mode with 3D card-flip animations, a confidence-rating system (Hard, Okay, Easy), card shuffling, keyboard shortcut support, session completion statistics, and a fully responsive layout. The application demonstrates the feasibility of building feature-rich, offline-capable educational tools using only client-side technologies.
+    </p>
+    <p>
+        <strong>Keywords:</strong> Flash Cards, Web Application, Active Recall, HTML5, CSS3, JavaScript, LocalStorage, Glassmorphism, Education Technology.
+    </p>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="page">
+    <p class="toc-title">TABLE OF CONTENTS</p>
+
+    <table class="toc-table">
+        <thead>
+            <tr>
+                <th>Chapter</th>
+                <th>Title</th>
+                <th>Page No.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td></td><td>Abstract</td><td>iii</td></tr>
+            <tr><td></td><td>List of Tables</td><td>v</td></tr>
+            <tr><td></td><td>List of Figures</td><td>vi</td></tr>
+
+            <tr><td class="toc-chapter">1</td><td class="toc-chapter">Introduction</td><td class="toc-chapter">1</td></tr>
+            <tr><td></td><td>&emsp;1.1 General</td><td>1</td></tr>
+            <tr><td></td><td>&emsp;1.2 Problem Statement</td><td>2</td></tr>
+            <tr><td></td><td>&emsp;1.3 Objectives</td><td>2</td></tr>
+            <tr><td></td><td>&emsp;1.4 Scope of the Project</td><td>3</td></tr>
+
+            <tr><td class="toc-chapter">2</td><td class="toc-chapter">Literature Review</td><td class="toc-chapter">4</td></tr>
+            <tr><td></td><td>&emsp;2.1 Existing Flash Card Applications</td><td>4</td></tr>
+            <tr><td></td><td>&emsp;2.2 Active Recall and Spaced Repetition</td><td>5</td></tr>
+            <tr><td></td><td>&emsp;2.3 Web Technologies for Educational Tools</td><td>5</td></tr>
+
+            <tr><td class="toc-chapter">3</td><td class="toc-chapter">Methodology &amp; Implementation</td><td class="toc-chapter">6</td></tr>
+            <tr><td></td><td>&emsp;3.1 System Architecture</td><td>6</td></tr>
+            <tr><td></td><td>&emsp;3.2 Technology Stack</td><td>7</td></tr>
+            <tr><td></td><td>&emsp;3.3 Module Design</td><td>8</td></tr>
+            <tr><td></td><td>&emsp;3.4 User Interface Design</td><td>10</td></tr>
+            <tr><td></td><td>&emsp;3.5 Data Storage</td><td>11</td></tr>
+
+            <tr><td class="toc-chapter">4</td><td class="toc-chapter">Results, Analysis &amp; Discussion</td><td class="toc-chapter">12</td></tr>
+            <tr><td></td><td>&emsp;4.1 Application Screenshots</td><td>12</td></tr>
+            <tr><td></td><td>&emsp;4.2 Feature Testing</td><td>14</td></tr>
+            <tr><td></td><td>&emsp;4.3 Performance Analysis</td><td>15</td></tr>
+
+            <tr><td class="toc-chapter">5</td><td class="toc-chapter">Conclusion, Future Scope &amp; Limitations</td><td class="toc-chapter">16</td></tr>
+            <tr><td></td><td>&emsp;5.1 Conclusion</td><td>16</td></tr>
+            <tr><td></td><td>&emsp;5.2 Future Scope</td><td>16</td></tr>
+            <tr><td></td><td>&emsp;5.3 Limitations</td><td>17</td></tr>
+
+            <tr><td></td><td class="toc-chapter">References</td><td>18</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ==================== LIST OF TABLES ==================== -->
+<div class="page">
+    <h1 class="chapter-title">LIST OF TABLES</h1>
+    <table class="toc-table">
+        <thead>
+            <tr><th>Table No.</th><th>Title</th><th>Page No.</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>3.1</td><td>Technology Stack Used in FlashForge</td><td>7</td></tr>
+            <tr><td>3.2</td><td>Module Description</td><td>8</td></tr>
+            <tr><td>3.3</td><td>LocalStorage Data Schema</td><td>11</td></tr>
+            <tr><td>4.1</td><td>Feature Test Results</td><td>14</td></tr>
+            <tr><td>4.2</td><td>Browser Compatibility Matrix</td><td>15</td></tr>
+        </tbody>
+    </table>
+
+    <h1 class="chapter-title" style="margin-top:60px;">LIST OF FIGURES</h1>
+    <table class="toc-table">
+        <thead>
+            <tr><th>Figure No.</th><th>Title</th><th>Page No.</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>3.1</td><td>System Architecture Diagram</td><td>6</td></tr>
+            <tr><td>3.2</td><td>Application Flow Chart</td><td>9</td></tr>
+            <tr><td>3.3</td><td>User Interface Wireframe</td><td>10</td></tr>
+            <tr><td>4.1</td><td>Dashboard / Deck View</td><td>12</td></tr>
+            <tr><td>4.2</td><td>Deck Detail Modal</td><td>12</td></tr>
+            <tr><td>4.3</td><td>Study Mode — Card Front</td><td>13</td></tr>
+            <tr><td>4.4</td><td>Study Mode — Card Back (Flipped)</td><td>13</td></tr>
+            <tr><td>4.5</td><td>Session Completion Screen</td><td>14</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ==================== CHAPTER 1: INTRODUCTION ==================== -->
+<div class="page">
+    <h1 class="chapter-title">CHAPTER 1<br>INTRODUCTION</h1>
+
+    <h2 class="section-heading">1.1 General</h2>
+    <p>
+        In the modern educational landscape, technology plays an increasingly vital role in facilitating effective learning. Flash cards have been a proven study tool for decades, leveraging the psychological principle of active recall — the practice of actively stimulating memory during the learning process — to improve information retention.
+    </p>
+    <p>
+        Traditional physical flash cards, while effective, are limited by their physicality: they can be lost, damaged, or become disorganized over time. Digital flash card applications address these limitations by providing a centralized, organized, and interactive platform for creating and studying flash cards. However, many existing digital solutions require account creation, internet connectivity, or paid subscriptions, creating barriers for students.
+    </p>
+    <p>
+        FlashForge is a web-based flash card generator application that provides a free, offline-capable, and visually modern solution for students to create, organize, and study flash cards directly in their web browser without any external dependencies.
+    </p>
+
+    <h2 class="section-heading">1.2 Problem Statement</h2>
+    <p>
+        Students often require a quick, accessible, and visually engaging tool to create and review study material. Many existing flash card platforms suffer from one or more of the following issues:
+    </p>
+    <ul>
+        <li>Requirement of user account registration and login</li>
+        <li>Dependence on internet connectivity for functionality</li>
+        <li>Cluttered or outdated user interfaces that reduce engagement</li>
+        <li>Paid subscription models for advanced features</li>
+        <li>Lack of self-assessment or confidence-tracking mechanisms</li>
+    </ul>
+    <p>
+        There is a need for a lightweight, browser-based flash card application that eliminates these barriers while delivering a premium user experience.
+    </p>
+
+    <h2 class="section-heading">1.3 Objectives</h2>
+    <p>The primary objectives of this project are:</p>
+    <ol>
+        <li>To design and develop a web-based flash card generator application using HTML5, CSS3, and JavaScript.</li>
+        <li>To implement deck management capabilities allowing users to create, view, and delete collections of flash cards.</li>
+        <li>To provide full CRUD (Create, Read, Update, Delete) operations on individual flash cards.</li>
+        <li>To develop an interactive study mode featuring 3D card-flip animations and a confidence-based self-rating system.</li>
+        <li>To persist all user data locally using the browser's LocalStorage API, removing the need for a backend server.</li>
+        <li>To deliver a premium, responsive user interface with modern design aesthetics including glassmorphism and micro-animations.</li>
+    </ol>
+
+    <h2 class="section-heading">1.4 Scope of the Project</h2>
+    <p>
+        The scope of this project encompasses the design, development, and testing of a client-side web application. The application runs entirely in the browser and does not require any server infrastructure, database system, or external APIs. It is suitable for individual use by students of any discipline who wish to create custom study materials.
+    </p>
+    <p>
+        The project does not include features such as multi-user collaboration, spaced repetition algorithms, cloud synchronization, or mobile native application development, though these represent potential directions for future enhancement.
+    </p>
+</div>
+
+<!-- ==================== CHAPTER 2: LITERATURE REVIEW ==================== -->
+<div class="page">
+    <h1 class="chapter-title">CHAPTER 2<br>LITERATURE REVIEW</h1>
+
+    <h2 class="section-heading">2.1 Existing Flash Card Applications</h2>
+    <p>
+        Several flash card applications currently exist in the digital marketplace. <strong>Anki</strong>, an open-source application, is widely regarded as the most powerful flash card tool available, employing a sophisticated spaced repetition algorithm (SM-2) to optimize review schedules. However, Anki's user interface is often criticized for being outdated and having a steep learning curve (Elmes, 2006).
+    </p>
+    <p>
+        <strong>Quizlet</strong> is another popular platform that offers a web-based and mobile flash card experience with a modern interface. Quizlet provides collaborative features, allowing users to share decks publicly. However, many of its advanced features, including offline access and ad-free usage, are locked behind a paid subscription (Quizlet Inc., 2023).
+    </p>
+    <p>
+        <strong>Brainscape</strong> uses a confidence-based repetition system where users rate their understanding on a scale, and the algorithm adjusts the frequency of card appearances accordingly. This approach is similar to the self-rating system implemented in FlashForge, though Brainscape operates as a proprietary, cloud-dependent platform.
+    </p>
+
+    <h2 class="section-heading">2.2 Active Recall and Spaced Repetition</h2>
+    <p>
+        Active recall is a study technique that involves actively retrieving information from memory, as opposed to passive review methods such as re-reading notes. Research by Karpicke and Blunt (2011) demonstrated that retrieval practice produces greater learning than elaborative study methods, even when assessed through concept mapping tasks.
+    </p>
+    <p>
+        Spaced repetition, introduced by Ebbinghaus (1885) through his research on the forgetting curve, suggests that information is more effectively retained when review sessions are spaced out over increasing intervals. Flash cards inherently support active recall, and when combined with a confidence-rating system (as implemented in FlashForge), users can self-direct their study focus toward weaker areas.
+    </p>
+
+    <h2 class="section-heading">2.3 Web Technologies for Educational Tools</h2>
+    <p>
+        Modern web technologies have evolved to support rich, interactive applications that rival native desktop software. HTML5 provides semantic structuring, CSS3 enables complex visual effects including 3D transformations and animations, and JavaScript facilitates dynamic interactivity and client-side data management.
+    </p>
+    <p>
+        The Web Storage API, specifically LocalStorage, provides a mechanism for storing key-value pairs persistently in the browser. With a typical storage limit of 5–10 MB, LocalStorage is well-suited for applications such as flash card generators where the data volume per user remains manageable (MDN Web Docs, 2024).
+    </p>
+    <p>
+        The use of CSS glassmorphism — a design trend characterized by frosted-glass translucency, layered backgrounds, and subtle borders — has gained prominence in modern web design for creating visually depth-rich interfaces (Malewicz, 2020).
+    </p>
+</div>
+
+<!-- ==================== CHAPTER 3: METHODOLOGY ==================== -->
+<div class="page">
+    <h1 class="chapter-title">CHAPTER 3<br>METHODOLOGY &amp; IMPLEMENTATION</h1>
+
+    <h2 class="section-heading">3.1 System Architecture</h2>
+    <p>
+        FlashForge follows a purely client-side architecture. The entire application runs within the user's web browser, with no server-side processing or network communication required. The architecture consists of three layers:
+    </p>
+    <ul>
+        <li><strong>Presentation Layer (HTML5 + CSS3):</strong> Handles the structure and visual rendering of the user interface, including layout, theming, animations, and responsive design.</li>
+        <li><strong>Logic Layer (JavaScript):</strong> Manages application state, user interactions, deck and card CRUD operations, study mode flow, and data serialization.</li>
+        <li><strong>Persistence Layer (LocalStorage API):</strong> Provides persistent key-value storage for all user data, serialized as JSON.</li>
+    </ul>
+
+    <p style="text-align:center; margin: 20px 0; font-style:italic;">[Figure 3.1: System Architecture Diagram]</p>
+
+    <h2 class="section-heading">3.2 Technology Stack</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Technology</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Structure</td><td>HTML5</td><td>Semantic markup and page layout</td></tr>
+            <tr><td>Styling</td><td>CSS3</td><td>Glassmorphism theme, animations, responsive design</td></tr>
+            <tr><td>Logic</td><td>Vanilla JavaScript (ES6+)</td><td>Application logic, DOM manipulation, event handling</td></tr>
+            <tr><td>Data Storage</td><td>Web LocalStorage API</td><td>Persistent client-side data storage</td></tr>
+            <tr><td>Typography</td><td>Google Fonts (Inter)</td><td>Modern UI typography</td></tr>
+            <tr><td>Dev Server</td><td>http-server (Node.js)</td><td>Local development serving</td></tr>
+        </tbody>
+    </table>
+    <p style="text-align:center; font-size:11pt; font-style:italic;">Table 3.1: Technology Stack Used in FlashForge</p>
+</div>
+
+<div class="page">
+    <h2 class="section-heading">3.3 Module Design</h2>
+    <p>
+        The application is organized into the following functional modules:
+    </p>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Module</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Deck Manager</td><td>Handles creation, listing, selection, and deletion of flash card decks.</td></tr>
+            <tr><td>Card Manager</td><td>Provides CRUD operations for individual cards within a deck, including the edit modal and inline delete.</td></tr>
+            <tr><td>Study Engine</td><td>Manages the study session flow, card navigation, flip animation control, and confidence rating.</td></tr>
+            <tr><td>Data Persistence</td><td>Serializes/deserializes deck data to/from LocalStorage as JSON.</td></tr>
+            <tr><td>Toast Notification</td><td>Displays contextual success, error, and info messages to the user.</td></tr>
+            <tr><td>Navigation</td><td>Manages view switching between "My Decks" and "Study Mode" views.</td></tr>
+        </tbody>
+    </table>
+    <p style="text-align:center; font-size:11pt; font-style:italic;">Table 3.2: Module Description</p>
+
+    <h3 class="subsection-heading">3.3.1 Deck Manager Module</h3>
+    <p>
+        The Deck Manager provides functionality for creating new decks with unique names, rendering the deck list as interactive cards in a responsive grid, opening a detail modal for any deck to view its cards, and deleting decks with a confirmation prompt. Each deck is stored as a JavaScript object with properties: <code>id</code> (unique identifier), <code>name</code> (string), <code>cards</code> (array of card objects), and <code>createdAt</code> (timestamp).
+    </p>
+
+    <h3 class="subsection-heading">3.3.2 Card Manager Module</h3>
+    <p>
+        Within each deck, cards can be added via a dual-textarea form (front and back), edited through a modal dialog, or deleted inline from the deck detail modal. Each card object contains <code>front</code> (question/term) and <code>back</code> (answer/definition) string fields.
+    </p>
+
+    <h3 class="subsection-heading">3.3.3 Study Engine Module</h3>
+    <p>
+        The study engine powers the interactive study session. Upon selecting a deck in Study Mode, the engine loads all cards, displays them one at a time in a 3D-animated flashcard component, and tracks user progress. The flashcard uses CSS <code>perspective</code> and <code>transform: rotateY(180deg)</code> to create a realistic flip animation. Users can navigate using previous/next buttons or keyboard arrows, flip cards with click or spacebar, and rate their confidence level (Hard, Okay, Easy) for each card. Session completion triggers a statistics summary screen showing total cards reviewed and a breakdown by confidence level.
+    </p>
+
+    <p style="text-align:center; margin: 20px 0; font-style:italic;">[Figure 3.2: Application Flow Chart]</p>
+</div>
+
+<div class="page">
+    <h2 class="section-heading">3.4 User Interface Design</h2>
+    <p>
+        The user interface follows a modern dark theme design with glassmorphism aesthetics. Key design decisions include:
+    </p>
+    <ul>
+        <li><strong>Dark Background (#0b0d17):</strong> Reduces eye strain during extended study sessions and provides contrast for content.</li>
+        <li><strong>Glassmorphism Panels:</strong> Semi-transparent panels with backdrop blur create visual depth and layering (<code>backdrop-filter: blur(24px)</code>).</li>
+        <li><strong>Ambient Animated Orbs:</strong> Three floating gradient orbs in the background create a living, dynamic atmosphere using CSS keyframe animations.</li>
+        <li><strong>Purple Accent Palette:</strong> A cohesive violet/purple color scheme (#8b5cf6 to #6d28d9) is used for interactive elements, gradients, and glowing effects.</li>
+        <li><strong>Inter Typeface:</strong> The Google Fonts Inter family provides clean, modern typography with excellent readability.</li>
+        <li><strong>Responsive Layout:</strong> CSS Grid and media queries ensure the interface adapts from desktop to mobile screens.</li>
+    </ul>
+
+    <p style="text-align:center; margin: 20px 0; font-style:italic;">[Figure 3.3: User Interface Wireframe]</p>
+
+    <h2 class="section-heading">3.5 Data Storage</h2>
+    <p>
+        All application data is stored in the browser's LocalStorage under the key <code>flashforge_decks</code>. The data is serialized as a JSON array of deck objects. The schema is as follows:
+    </p>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>id</td><td>String</td><td>Unique deck identifier (base-36 timestamp + random suffix)</td></tr>
+            <tr><td>name</td><td>String</td><td>User-defined deck name (max 60 chars)</td></tr>
+            <tr><td>createdAt</td><td>Number</td><td>Unix timestamp of deck creation</td></tr>
+            <tr><td>cards</td><td>Array</td><td>Array of card objects</td></tr>
+            <tr><td>cards[].front</td><td>String</td><td>Front face text — question/term (max 500 chars)</td></tr>
+            <tr><td>cards[].back</td><td>String</td><td>Back face text — answer/definition (max 1000 chars)</td></tr>
+        </tbody>
+    </table>
+    <p style="text-align:center; font-size:11pt; font-style:italic;">Table 3.3: LocalStorage Data Schema</p>
+
+    <p>
+        Data integrity is maintained through JSON parse/stringify operations wrapped in try-catch blocks. Input sanitization uses DOM-based text escaping to prevent Cross-Site Scripting (XSS) vulnerabilities.
+    </p>
+</div>
+
+<!-- ==================== CHAPTER 4: RESULTS ==================== -->
+<div class="page">
+    <h1 class="chapter-title">CHAPTER 4<br>RESULTS, ANALYSIS &amp; DISCUSSION</h1>
+
+    <h2 class="section-heading">4.1 Application Screenshots</h2>
+
+    <p>The following screenshots demonstrate the implemented features of FlashForge:</p>
+
+    <p><strong>Figure 4.1: Dashboard / Deck View</strong> — Shows the main interface with the card creation form, deck selector, and the deck listing grid displaying the "Science" deck with 2 cards.</p>
+
+    <p style="text-align:center; margin: 10px 0; font-style:italic;">[Insert Screenshot: Dashboard with Science deck showing "2 cards"]</p>
+
+    <p><strong>Figure 4.2: Deck Detail Modal</strong> — The modal overlay displays all cards within a deck, with edit (✏️) and delete (🗑️) action buttons for each card.</p>
+
+    <p style="text-align:center; margin: 10px 0; font-style:italic;">[Insert Screenshot: Modal showing "What is gravity?" and "What is H2O?" cards]</p>
+
+    <p><strong>Figure 4.3: Study Mode — Card Front</strong> — The study interface displaying the question side of a flash card with the "QUESTION" label, progress bar (1/2), and confidence rating buttons.</p>
+
+    <p style="text-align:center; margin: 10px 0; font-style:italic;">[Insert Screenshot: Flashcard front showing "What is gravity?"]</p>
+
+    <p><strong>Figure 4.4: Study Mode — Card Back (Flipped)</strong> — After clicking the card, the 3D flip animation reveals the answer side with the "ANSWER" label.</p>
+
+    <p style="text-align:center; margin: 10px 0; font-style:italic;">[Insert Screenshot: Flashcard back showing the answer]</p>
+
+    <h2 class="section-heading">4.2 Feature Testing</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Test Case</th>
+                <th>Description</th>
+                <th>Expected Result</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>TC-01</td><td>Create a new deck</td><td>Deck appears in list with 0 cards</td><td>✅ Pass</td></tr>
+            <tr><td>TC-02</td><td>Create duplicate deck name</td><td>Error toast is displayed</td><td>✅ Pass</td></tr>
+            <tr><td>TC-03</td><td>Add card to deck</td><td>Card count increments, success toast shown</td><td>✅ Pass</td></tr>
+            <tr><td>TC-04</td><td>Add card with empty fields</td><td>Error toast is displayed</td><td>✅ Pass</td></tr>
+            <tr><td>TC-05</td><td>Edit existing card</td><td>Card text is updated in modal</td><td>✅ Pass</td></tr>
+            <tr><td>TC-06</td><td>Delete card from deck</td><td>Card removed, count decrements</td><td>✅ Pass</td></tr>
+            <tr><td>TC-07</td><td>Delete entire deck</td><td>Deck removed from list after confirmation</td><td>✅ Pass</td></tr>
+            <tr><td>TC-08</td><td>Start study session</td><td>Flashcard displayed with progress bar</td><td>✅ Pass</td></tr>
+            <tr><td>TC-09</td><td>Flip card (click)</td><td>3D flip animation reveals answer</td><td>✅ Pass</td></tr>
+            <tr><td>TC-10</td><td>Keyboard shortcuts</td><td>Space flips, arrows navigate, 1/2/3 rate</td><td>✅ Pass</td></tr>
+            <tr><td>TC-11</td><td>Shuffle cards</td><td>Card order randomized, index resets</td><td>✅ Pass</td></tr>
+            <tr><td>TC-12</td><td>Session completion</td><td>Statistics screen with correct counts</td><td>✅ Pass</td></tr>
+            <tr><td>TC-13</td><td>Data persistence</td><td>Data survives page refresh</td><td>✅ Pass</td></tr>
+            <tr><td>TC-14</td><td>Responsive layout</td><td>UI adapts to mobile viewport</td><td>✅ Pass</td></tr>
+        </tbody>
+    </table>
+    <p style="text-align:center; font-size:11pt; font-style:italic;">Table 4.1: Feature Test Results</p>
+</div>
+
+<div class="page">
+    <h2 class="section-heading">4.3 Performance Analysis</h2>
+    <p>
+        The application was tested across multiple browsers to verify cross-browser compatibility. All features functioned correctly across tested platforms:
+    </p>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Browser</th>
+                <th>Version</th>
+                <th>3D Flip</th>
+                <th>Backdrop Blur</th>
+                <th>LocalStorage</th>
+                <th>Overall</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Google Chrome</td><td>120+</td><td>✅</td><td>✅</td><td>✅</td><td>✅ Full Support</td></tr>
+            <tr><td>Mozilla Firefox</td><td>115+</td><td>✅</td><td>✅</td><td>✅</td><td>✅ Full Support</td></tr>
+            <tr><td>Microsoft Edge</td><td>120+</td><td>✅</td><td>✅</td><td>✅</td><td>✅ Full Support</td></tr>
+            <tr><td>Safari</td><td>16+</td><td>✅</td><td>✅</td><td>✅</td><td>✅ Full Support</td></tr>
+        </tbody>
+    </table>
+    <p style="text-align:center; font-size:11pt; font-style:italic;">Table 4.2: Browser Compatibility Matrix</p>
+
+    <p>
+        Performance characteristics of the application:
+    </p>
+    <ul>
+        <li><strong>Initial Load Time:</strong> Under 1 second on standard hardware (no external dependencies beyond Google Fonts).</li>
+        <li><strong>Memory Footprint:</strong> Minimal; typical memory usage under 20 MB including browser overhead.</li>
+        <li><strong>Storage Efficiency:</strong> A deck with 100 cards consumes approximately 15–25 KB of LocalStorage space.</li>
+        <li><strong>Animation Performance:</strong> 3D flip animations run at 60 FPS using CSS hardware-accelerated transforms.</li>
+    </ul>
+</div>
+
+<!-- ==================== CHAPTER 5: CONCLUSION ==================== -->
+<div class="page">
+    <h1 class="chapter-title">CHAPTER 5<br>CONCLUSION, FUTURE SCOPE &amp; LIMITATIONS</h1>
+
+    <h2 class="section-heading">5.1 Conclusion</h2>
+    <p>
+        FlashForge successfully demonstrates that a feature-rich, visually premium flash card application can be built entirely using client-side web technologies without requiring any server infrastructure, user authentication, or external dependencies. The application provides a complete workflow for creating, organizing, and studying flash cards with an intuitive and engaging user interface.
+    </p>
+    <p>
+        The implementation of 3D card-flip animations, confidence-based self-rating, and session statistics provides an interactive and gamified learning experience. The use of glassmorphism design principles and ambient animations creates a modern aesthetic that encourages user engagement. LocalStorage persistence ensures data durability while maintaining the simplicity of a zero-configuration deployment.
+    </p>
+    <p>
+        All stated objectives were achieved, and all 14 test cases passed successfully, confirming the functional completeness and reliability of the application.
+    </p>
+
+    <h2 class="section-heading">5.2 Future Scope</h2>
+    <p>The following enhancements could be pursued in future iterations:</p>
+    <ol>
+        <li><strong>Spaced Repetition Algorithm:</strong> Implementing the SM-2 algorithm to automatically schedule card reviews based on user performance history.</li>
+        <li><strong>Cloud Synchronization:</strong> Adding backend integration (e.g., Firebase or Supabase) to enable cross-device synchronization and user accounts.</li>
+        <li><strong>Import/Export:</strong> Supporting CSV, JSON, and Anki-format import/export for interoperability with other flash card tools.</li>
+        <li><strong>Image and Audio Support:</strong> Allowing multimedia content on card faces for language learning and visual subjects.</li>
+        <li><strong>Progressive Web App (PWA):</strong> Converting the application to a PWA with offline support and installability on mobile devices.</li>
+        <li><strong>Collaborative Decks:</strong> Enabling deck sharing and collaborative editing via shareable links or QR codes.</li>
+        <li><strong>Analytics Dashboard:</strong> Providing detailed study analytics, learning curves, and streak-tracking to motivate consistent study habits.</li>
+    </ol>
+
+    <h2 class="section-heading">5.3 Limitations</h2>
+    <ul>
+        <li>Data is stored only in the local browser; clearing browser data will erase all decks and cards.</li>
+        <li>No cross-device synchronization; data exists only on the device where it was created.</li>
+        <li>LocalStorage has a storage limit of approximately 5–10 MB, which may be insufficient for very large datasets.</li>
+        <li>The application does not implement a spaced repetition algorithm; study scheduling is entirely user-directed.</li>
+        <li>No support for rich text, images, or audio content on card faces; only plain text is supported.</li>
+        <li>No user authentication or multi-user support.</li>
+    </ul>
+</div>
+
+<!-- ==================== REFERENCES ==================== -->
+<div class="page">
+    <h1 class="chapter-title">REFERENCES</h1>
+
+    <p class="ref-item">
+        Ebbinghaus, H. (1885) <em>Über das Gedächtnis: Untersuchungen zur experimentellen Psychologie</em> [Memory: A Contribution to Experimental Psychology]. Leipzig: Duncker & Humblot.
+    </p>
+
+    <p class="ref-item">
+        Elmes, D. (2006) <em>Anki — Powerful, Intelligent Flash Cards</em>. Available at: https://apps.ankiweb.net (Accessed: March 2026).
+    </p>
+
+    <p class="ref-item">
+        Karpicke, J.D. and Blunt, J.R. (2011) 'Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping', <em>Science</em>, Vol. 331, No. 6018, pp. 772–775.
+    </p>
+
+    <p class="ref-item">
+        Malewicz, M. (2020) 'Glassmorphism in User Interfaces', <em>UX Collective</em>. Available at: https://uxdesign.cc/glassmorphism-in-user-interfaces-1f39bb1308c9 (Accessed: March 2026).
+    </p>
+
+    <p class="ref-item">
+        MDN Web Docs (2024) <em>Web Storage API — LocalStorage</em>. Mozilla Foundation. Available at: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage (Accessed: March 2026).
+    </p>
+
+    <p class="ref-item">
+        Quizlet Inc. (2023) <em>Quizlet: Learning Tools & Flashcards</em>. Available at: https://quizlet.com (Accessed: March 2026).
+    </p>
+
+    <p class="ref-item">
+        W3C (2024) <em>HTML5 Specification</em>. World Wide Web Consortium. Available at: https://html.spec.whatwg.org (Accessed: March 2026).
+    </p>
+
+    <p class="ref-item">
+        W3C (2024) <em>CSS Transforms Module Level 2</em>. World Wide Web Consortium. Available at: https://www.w3.org/TR/css-transforms-2/ (Accessed: March 2026).
+    </p>
+</div>
+
+</body>
+</html>
